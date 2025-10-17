@@ -1,0 +1,600 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+*{
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+     
+}
+body,input{
+    font-family: 'Poppins',sans-serif;
+}
+.container{
+    position : absolute;
+    width: 100%;
+    height:100% ;
+    min-height: 100vh;
+    background-color: #fff;
+    overflow:hidden;
+}
+/*.container:before:
+هذا الجزء يحدد أن العنصر الجديد سيظهر قبل محتوى العنصر .container.
+content: '';:
+هذه الخاصية تخلق محتوى فارغ للعنصر الجديد.
+position: absolute;:
+تجعل العنصر الجديد مطلق الموضع، مما يعني أنه يمكن تحديده بدقة باستخدام خصائص مثل top, right, bottom, و left.
+width: 2000px; height: 2000px;:
+تحدد عرض وارتفاع العنصر الجديد إلى 2000 بكسل لكل منهما.
+border-radius: 70%;:
+تعطي العنصر شكل بيضاوي عن طريق تقريب أركانه بنسبة 70%.
+background: linear-gradient(-45deg, #4481eb, #04bede);:
+تعين خلفية العنصر بتدرج خطي من اللون الأزرق الداكن إلى الأزرق الفاتح، بزاوية -45 درجة.
+right: 50%; left: -10px;:
+تضع العنصر الجديد في منتصف الشاشة أفقيًا، مع تحريكه قليلاً إلى اليسار.
+transform: translateY(-50%);:
+تحرك العنصر الجديد إلى الأعلى بنسبة 50% من ارتفاعه، مما يجعله يظهر في منتصف الشاشة رأسيًا أيضًا.*/
+.container:before{
+    /*شرح الشفرة: .container:before
+ما هو .container:before؟
+
+هذا الجزء من شفرة CSS هو عبارة عن عنصر زائف (Pseudo-element) يسمح لنا بإضافة محتوى مُولَّد قبل عنصر معين في صفحة الويب. في هذه الحالة، العنصر المستهدف هو أي عنصر يحمل فئة container.
+
+تفصيل الشفرة:
+
+.container: هذه الفئة تحدد العنصر الذي نريد أن نضيف له المحتوى المولَّد.
+:before: هذا العنصر الزائف هو الذي يضيف المحتوى الجديد قبل العنصر الذي يحمل فئة container.
+ماذا يفعل هذا الكود بالضبط؟
+
+في المثال الذي قدمته، يتم استخدام :before لإنشاء شكل دائري في الخلفية لعنصر container. هذا الشكل الدائري يتميز بخصائص معينة مثل:
+
+الحجم والشكل: يتم تحديد حجم الشكل الدائري بـ width و height، وشكل الدائرة بـ border-radius.
+اللون: يتم تطبيق تدرج لوني (gradient) على الشكل باستخدام background: linear-gradient.
+الموقع: يتم تحديد موقع الشكل الدائري بالنسبة لعنصر container باستخدام خصائص مثل right, left, و transform: translateY.
+الترتيب: يتم وضع الشكل الدائري خلف أو أمام العناصر الأخرى باستخدام z-index.
+التأثيرات الانتقالية: يتم إضافة تأثير انتقالي سلس للشكل باستخدام transition، بحيث يتغير شكله أو موقعه بسلاسة عند حدوث تغييرات معينة.
+لماذا نستخدم :before؟
+
+إنشاء عناصر زخرفية: يمكن استخدام :before لإنشاء عناصر زخرفية مثل خطوط، أشكال، أو أي عناصر أخرى لا تتطلب محتوى نصي.
+إضافة تأثيرات بصرية: يمكن استخدام :before لإضافة تأثيرات بصرية مثل الظلال، الإضاءة، أو التحريك.
+تحسين بنية الصفحة: في بعض الحالات، يمكن استخدام :before لتبسيط بنية HTML وتنظيم الشفرة.
+مثال آخر:*/
+  content: '';
+  position: absolute;
+  width: 2000px;
+  height: 2000px;
+  border-radius: 70%;
+  background:linear-gradient(-45deg,#4481eb,#04bede);
+  right:50%;
+  left:-10;
+  transform: translatey(-50%);
+  z-index: 6;
+  transition: 1.8s ease-in-out;
+/*transition: 1.8s ease-in-out;:
+transition: هذه هي الكلمة المفتاحية التي تشير إلى أننا نريد تطبيق انتقال على العنصر.
+1.8s: هذه القيمة تحدد مدة الانتقال بالثواني. يعني أن أي تغيير يحدث في العنصر سيستغرق 1.8 ثانية للانتقال من الحالة الحالية إلى الحالة الجديدة.
+ease-in-out: هذه القيمة تحدد نوع الدالة التي ستستخدم لوصف سلاسة الانتقال. "ease-in-out" هي دالة شائعة تجعل الانتقال يبدأ ببطء ثم يتسارع في المنتصف ثم يتباطأ مرة أخرى في النهاية، مما يمنح الانتقال مظهرًا طبيعيًا.
+كيف تعمل؟
+عندما تقوم بتغيير أي خاصية CSS لعنصر له خاصية transition محددة، فإن العنصر لن يتغير فجأة، بل سيحدث انتقال سلس من القيمة القديمة إلى القيمة الجديدة على مدار الفترة الزمنية المحددة.*/
+}
+.form-container{
+  position:absolute;
+  width: 100%;
+  height:100% ;
+  top: 0;
+  left: 0;
+
+}
+.signin-signup{
+    position: absolute;
+    top:50%;
+    left: 75%;
+    transform: translate(-50%,-50%);
+    width: 50%;
+    display: grid;
+    grid-template-columns: 1fr;
+    z-index: 5;
+    transition: 1s 0.7s ease-in-out;
+
+}
+
+/*display: flex;:
+يجعل العنصر وعناصره الداخلية عرض مرنة (Flexbox). هذا يسمح بتوزيع العناصر بشكل مرن داخل العنصر الرئيسي.
+align-items: center;:
+يجعل محتويات العنصر محاذية رأسياً في المنتصف.
+justify-content: center;:
+يجعل محتويات العنصر محاذية أفقياً في المنتصف.
+flex-direction: column;:
+يجعل العناصر الداخلية للعنصر تترتب عمودياً، واحد فوق الآخر.
+padding: 0 5rem;:
+يضيف مسافة داخلية (Padding) حول محتوى العنصر. المسافة العلوية والسفلية هي 0 رم، والمسافة اليمنى واليسرى هي 5 رم.
+overflow: hidden;:
+يمنع محتوى العنصر من الظهور خارج حدوده، مما قد يؤدي إلى ظهور شريط تمرير.
+grid-column: 1/2;:
+إذا كان العنصر جزءًا من شبكة CSS Grid، فهذه الخاصية تحدد أن العنصر يشغل العمود الأول والثاني من الشبكة.
+grid-row: 1/2;:
+إذا كان العنصر جزءًا من شبكة CSS Grid، فهذه الخاصية تحدد أن العنصر يشغل الصف الأول والثاني من الشبكة.
+النتيجة النهائية:
+هذا الكود سيجعل العنصر يظهر في المنتصف أفقيًا ورأسيًا، مع محاذاة محتوياته في المنتصف أيضًا. العناصر الداخلية ستترتب عمودياً، مع وجود مسافة حولها. إذا كان العنصر جزءًا من شبكة CSS Grid، فسيتم وضعه في الخلية الأولى من الشبكة.*/
+form{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-direction: column;
+   padding: 0 5rem;
+   overflow:hidden;
+   grid-column: 1/2;
+   grid-row: 1/2;
+   transition: 0.2s 0.7s ease-in-out;
+}
+form.sign-in-form{
+    z-index: 2;
+}
+form.sign-up-form{
+    z-index: 1;
+    opacity: 0;
+}
+.title h2 {
+    color: white;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    background-color:rgba(255, 99, 71, 0) ; 
+  
+}
+.input-field{
+    max-width: 380px;
+    width: 100%;
+    height: 55px;
+    background-color: #f0f0f0;
+    margin: 10px 0;
+    border-radius: 55px;
+    display: grid;
+    grid-template-columns: 15% 85%;
+    padding: 0 4rem;
+
+}
+.input-field i{
+   
+    line-height: 55px;
+    color: #acacac;
+    font-size: 1,1rem;
+    
+} 
+.input-field input{
+    background: none;
+    outline: none;
+    border: none;
+    line-height: 1;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.input-field input::placeholder{
+    color: #aaa;
+    font-weight: 500;
+}
+.btn{
+    width: 150px;
+    height: 49px;
+    border: none;
+    outline: none;
+    border-radius: 49px;
+    cursor: pointer;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight:  600;
+    transition: .5s;
+    text-align: center;
+    
+}
+.btn :hover{
+    background-color: #4d84e2;
+}
+.solid{
+    background-color: #4d84e2;
+}
+.social-text{
+    padding: .7rem 0;
+    font-size: 1rem;
+
+}
+.social-madia{
+    display: flex;
+    justify-content: center;
+}
+.social-icon{
+    height: 46px;
+    width: 46px;
+    border: 1px solid #333;
+    margin: 6px ;
+    padding: 10px  10px 10px 10px;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1rem;
+    border-radius:80%;
+    transition: 0.3s;
+    /*بقدر اشيلها هاي البوزيشن */
+    position:relative;
+    
+  /*  display: flex;*/
+
+}
+.social-icon:hover{
+ color: #4481eb;
+ /* لون البوتن*****************************************************
+  log in اذا ما كان لونه مثل لون الخلفية بعد الحركة *
+ ********************************************************************
+ */
+ border-color: #4481eb;
+}
+.panls-container{
+    position:absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns:repeat(2,1fr) ;
+}
+.panls{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    text-align: center;
+    z-index: 7;
+}
+.left-panel{
+    pointer-events: all;
+    padding: 3rem 17%  2rem 12%;
+}
+.right-panel{
+    pointer-events: none;
+
+    padding: 3rem 12%  2rem 17%;
+}
+.panls .content{
+    color: #fff;
+    transition: .9s .6s ease-in-out;
+}
+.panls h3{
+    font-weight: 600;
+    line-height: 1;
+    font-size: 1.5rem ;
+    
+}
+.panls p{
+    font-size: 0.95rem;
+    padding: 0.7rem 0;
+}
+
+ #sign-up-btns{
+    background-color: rgb(255, 255, 255,0);
+     color: #fff;
+}
+ #sign-in-btn{
+    background-color: rgba(11, 18, 213, 0);
+    color: #fff;
+}
+.btn.transparent{
+    padding: 20px ;
+    transition: 1.1s ease-in-out;
+    line-height: 1;
+    vertical-align: middle;
+    background-color: none;
+    width: 130px;
+    height: 41px;
+    border: white solid 2px;
+    display:inline-flex ;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.right-panel .content, .right-panel #image2{
+    transform: translatey(800px);
+
+}
+/*_______________________________________________________________*/
+/*animation*/
+.container.sign-up-mode:before{
+    transition: 1.1s ease-in-out;
+    transform: translate(100%,-50%);
+    right: 52%;
+    /*التفسير:
+
+هذه الشفرة مكتوبة بلغة CSS وهي تستخدم لتصميم وتنسيق صفحات الويب. دعنا نفسرها جزءًا جزءًا:
+
+.container.sign-up-mode:before: هذا الجزء هو "المحدد" (selector) وهو يستهدف عنصرًا معينًا في صفحة الويب. بشكل أكثر تفصيلاً:
+
+.container: هذا يعني أن العنصر الذي نريد أن نؤثر عليه يوجد داخل عنصر آخر يحمل اسم "container".
+.sign-up-mode: هذا يعني أن العنصر المستهدف أيضًا يحمل اسم "sign-up-mode".
+:before: هذا الجزء خاص جدًا، فهو لا يستهدف عنصرًا موجودًا بالفعل في HTML، بل يقوم بإنشاء عنصر جديد (pseudo-element) قبل المحتوى الأصلي للعنصر المستهدف. هذا العنصر الجديد يمكننا أن نستخدمه لإضافة عناصر تصميمية مثل الخطوط أو الأيقونات.
+transform: translate(100%, -50%);: هذه الخاصية تستخدم لتحريك العنصر.
+
+translate(100%, -50%): هذا يعني تحريك العنصر مسافة 100% إلى اليمين و 50% إلى الأعلى بالنسبة لموضعه الأصلي.
+right: 52%;: هذه الخاصية تحدد المسافة بين العنصر وحافة اليمين للعنصر الذي يحتويه. هنا، تم تحديد هذه المسافة بـ 52% من عرض العنصر الحاوي.
+
+ماذا تفعل هذه الشفرة بالضبط؟
+
+بشكل مبسط، هذه الشفرة تأخذ العنصر الذي يحمل اسمي "container" و "sign-up-mode" وتضيف إليه عنصرًا جديدًا قبل محتواه الأصلي. ثم تقوم بتحريك هذا العنصر الجديد إلى أقصى اليمين قليلاً (52%) وتقوم بمحاذاة مركزه رأسيًا مع مركز العنصر الأصلي.
+
+مثال عملي:
+
+تخيل زرًا للتسجيل (sign up). عندما تضغط على هذا الزر، قد يظهر سهم صغير يشير إلى يمين الزر. هذه الشفرة هي التي تحدد مكان ظهور هذا السهم وكيفية تحركه.
+
+لماذا تستخدم هذه الشفرة؟
+
+التحكم الدقيق في المظهر: يمكن استخدام هذه الشفرة لتحقيق تأثيرات تصميمية معينة مثل ظهور العناصر عند التفاعل معها أو إنشاء عناصر متحركة.
+إنشاء عناصر تصميمية معقدة: يمكن استخدام pseudo-elements لإنشاء عناصر تصميمية معقدة دون الحاجة إلى إضافة عناصر إضافية إلى HTML.
+ملاحظات:
+
+هذه الشفرة هي جزء صغير من شفرة CSS كاملة.
+التأثير النهائي لهذه الشفرة يعتمد على باقي الشفرة المستخدمة في الصفحة.*/
+} /*.
+#sign-up-btn:before{
+    transform: translateX(-800);
+    /*.container.sign-up-mode .left-panel .image, .container.sign-up-mode .left-panel .content: هذا الجزء هو "المحدد" (selector) وهو يستهدف عنصرين معينين في صفحة الويب:
+
+العنصر الأول: .image الذي يوجد داخل عنصرين آخرين هما .left-panel و .container.sign-up-mode.
+العنصر الثاني: .content الذي يوجد أيضًا داخل العنصرين .left-panel و .container.sign-up-mode. بمعنى آخر، هذه الشفرة تستهدف أي عنصر يحمل اسم "image" أو "content" ويوجد داخل عنصر يحمل اسم "left-panel" والذي بدوره يوجد داخل عنصر يحمل اسم "container" وفي نفس الوقت يحمل حالة "sign-up-mode".
+transform: translateX(-800);: هذه الخاصية تستخدم لتحريك العنصر.
+
+translateX(-800): هذا يعني تحريك العنصر مسافة 800 بكسل إلى اليسار.
+ماذا تفعل هذه الشفرة بالضبط؟
+
+هذه الشفرة تأخذ أي عنصر يحمل اسم "image" أو "content" ويوجد داخل عنصر "left-panel" وتقوم بتحريكه مسافة 800 بكسل إلى اليسار. بمعنى آخر، تقوم بإخفاء هذا العنصر عن الأنظار عن طريق دفعه إلى خارج الشاشة جهة اليسار.
+
+لماذا تستخدم هذه الشفرة؟
+
+إنشاء تأثيرات متحركة: تستخدم هذه الشفرة غالبًا لإنشاء تأثيرات متحركة حيث يتم إظهار العناصر تدريجيًا عن طريق تحريكها من خارج الشاشة إلى داخلها.
+إخفاء العناصر: يمكن استخدامها لإخفاء عناصر معينة عن المستخدم حتى يتم تنفيذ شرط معين، مثل الضغط على زر معين.
+مثال عملي:
+
+تخيل صفحة تسجيل دخول بها جزء في الجانب الأيسر يحتوي على صورة وبعض النصوص. باستخدام هذه الشفرة، يمكننا إخفاء هذا الجزء في البداية ثم إظهاره تدريجيًا عند الضغط على زر "تسجيل الدخول".
+
+ببساطة:
+
+هذه الشفرة تستخدم لتحريك عناصر معينة في صفحة الويب إلى اليسار وإخفائها عن الأنظار. يتم استخدامها بشكل شائع لإنشاء تأثيرات متحركة جذابة.
+
+هل لديك أي أسئلة أخرى؟
+
+يمكنني شرح أي جزء من الشفرة بشكل أكثر تفصيلاً.
+
+ملاحظة: القيمة -800 في translateX(-800) تمثل المسافة التي يتم تحريك العنصر بها. يمكنك تغيير هذه القيمة للحصول على تأثيرات مختلفة.
+}*/
+/* */
+
+/* content and image  الجهة اليسا* الحركة */
+.sign-up-mode #image1{
+    position: relative;
+    transform: translate(-130%);
+    transition: 1.1s  ease-in-out;
+    left: -60%;
+}
+.sign-up-mode #lefthead{
+    position: relative;
+    transform: translate(-100%);
+    transition: 1.1s ease-in-out;
+}
+.sign-up-mode #leftpar {
+    position: relative;
+    transform: translate(-100%);
+    transition: 1.1s ease-in-out;
+}
+.sign-up-mode #sign-up-btns {
+    position: relative;
+    transform: translate(-100%);
+    transition: .9s   ease-out;
+    
+}
+
+/* content and image الجهة المين*/
+.container.sign-up-mode .right-panel .content
+{ transform: translateX(-100%);
+    transform: translateX(0);
+    transition: .9s   ease-out;
+
+}
+.sign-up-mode #sign-up-btns{
+    position: relative;
+    transition: .9s   ease-out;
+    left: -60%;
+
+}
+
+.container.sign-up-mode .right-panel #image2{
+    width: 50% ;
+    height: 50%;
+    transform: translateX(20%);
+    position: relative;
+    transition: .9s   ease-out;
+}
+/* sign in حركة ال */
+.container.sign-up-mode .left-panel{
+    pointer-events: none;
+    
+}
+.container.sign-up-mode .right-panel{
+    pointer-events: all;
+}
+.container.sign-up-mode .signin-signup{
+    left: 25%;
+}
+
+.container.sign-up-mode form.sign-in-form{
+z-index: 1;
+opacity: 0;
+}
+
+.container.sign-up-mode form.sign-up-form{
+    z-index: 2;
+    opacity: 1;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+/* تغير حجم الشاشة */
+@media (max-width: 870px) {
+    .container {
+      min-height: 800px;
+      height: 100vh;
+    }
+    .signin-signup {
+      width: 100%;
+      top: 95%;
+      transform: translate(-50%, -100%);
+      transition: 1s 0.8s ease-in-out;
+    }
+  
+    .signin-signup,
+    .container.sign-up-mode .signin-signup {
+      left: 50%;
+    }
+  
+    .panels-container {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 2fr 1fr;
+    }
+  
+    .panel {
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      padding: 2.5rem 8%;
+      grid-column: 1 / 2;
+    }
+  
+    .right-panel {
+      grid-row: 3 / 4;
+    }
+  
+    .left-panel {
+      grid-row: 1 / 2;
+    }
+  
+    .image {
+      width: 200px;
+      transition: transform 0.9s ease-in-out;
+      transition-delay: 0.6s;
+    }
+  
+    .panel .content {
+      padding-right: 15%;
+      transition: transform 0.9s ease-in-out;
+      transition-delay: 0.8s;
+    }
+  
+    .panel h3 {
+      font-size: 1.2rem;
+    }
+  
+    .panel p {
+      font-size: 0.7rem;
+      padding: 0.5rem 0;
+    }
+  
+    .btn.transparent {
+      width: 110px;
+      height: 35px;
+      font-size: 0.7rem;
+    }
+  
+    .container:before {
+      width: 1500px;
+      height: 1500px;
+      transform: translateX(-50%);
+      left: 30%;
+      bottom: 68%;
+      right: initial;
+      top: initial;
+      transition: 2s ease-in-out;
+    }
+  
+    .container.sign-up-mode:before {
+      transform: translate(-50%, 100%);
+      bottom: 32%;
+      right: initial;
+    }
+  
+    .container.sign-up-mode .left-panel .image,
+    .container.sign-up-mode .left-panel .content {
+      transform: translateY(-300px);
+    }
+  
+    .container.sign-up-mode .right-panel .image,
+    .container.sign-up-mode .right-panel .content {
+      transform: translateY(0px);
+    }
+  
+    .right-panel .image,
+    .right-panel .content {
+      transform: translateY(300px);
+    }
+  
+    .container.sign-up-mode .signin-signup {
+      top: 5%;
+      transform: translate(-50%, 0);
+    }
+  }
+  
+  @media (max-width: 570px) {
+    /* أقل من أو يساوي 570 بكسل، قم بتطبيق الأنماط الموجودة داخل هذا القسم."*/
+    form {
+      padding: 0 1.5rem;
+     
+    }
+  
+    .image {
+      display: none;
+    }
+    .panel .content {
+      padding: 0.5rem 1rem;
+     
+    }
+    .container {
+      padding: 1.5rem;
+    }
+  
+    .container:before {
+      border-radius:28% ;
+      left: 50%;
+      margin-top: -60px;
+      
+    }
+    #sign-up-btns{background-color: #4481eb;
+     
+    }
+  
+    .container.sign-up-mode:before {
+      bottom: 28%;
+      left: 50%;
+    }
+  }
